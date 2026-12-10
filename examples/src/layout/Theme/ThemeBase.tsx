@@ -3,6 +3,13 @@ import { ThemeProvider, CssBaseline, createTheme, LinkProps } from '@mui/materia
 import LinkBehavior from './LinkBehavior';
 
 export const theme = createTheme({
+  palette: {
+    primary: {
+      main: '#2a85ff',
+      dark: '#0069f6',
+      light: '#4996ff',
+    },
+  },
   typography: {
     fontFamily: ['Pretendard', 'Apple Gothic', 'Dotum', 'sans-serif'].join(','),
     fontSize: 12,

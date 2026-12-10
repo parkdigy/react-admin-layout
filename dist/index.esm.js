@@ -1,4 +1,4 @@
-import {c}from'react/compiler-runtime';import {Grid,styled,ListItemIcon,Icon,Badge,Collapse,ListItemText,ListItemButton,List,useTheme,alpha,Box,Toolbar,Typography,AppBar,Drawer,IconButton}from'@mui/material';import React,{useState}from'react';import {useLocation,useNavigate}from'react-router';import {ExpandMore,Menu}from'@mui/icons-material';import SimpleBar from'simplebar-react';function insertStyle(css) {
+import {c}from'react/compiler-runtime';import {Grid,styled,ListItemButton,alpha,ListItemIcon,ListItemText,Icon,Badge,Collapse,Box,List,Toolbar,Typography,AppBar,Drawer,IconButton}from'@mui/material';import React,{useState}from'react';import {useLocation,useNavigate}from'react-router';import {ExpandMore,Menu}from'@mui/icons-material';import SimpleBar from'simplebar-react';function insertStyle(css) {
     if (typeof window === 'undefined')
         return;
     const style = document.createElement('style');
@@ -130,9 +130,80 @@ function _unsupportedIterableToArray(r, a) {
     var t = {}.toString.call(r).slice(8, -1);
     return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0;
   }
-}var _templateObject$4, _templateObject2$2;
-var StyledExpandMore = styled(ExpandMore)(_templateObject$4 || (_templateObject$4 = _taggedTemplateLiteral(["\n  margin-top: auto;\n  margin-bottom: auto;\n  @keyframes open {\n    0% {\n      transform: rotate(0deg);\n    }\n    100% {\n      transform: rotate(180deg);\n    }\n  }\n  @keyframes close {\n    0% {\n      transform: rotate(180deg);\n    }\n    100% {\n      transform: rotate(0deg);\n    }\n  }\n"])));
-var StyledListItemIcon = styled(ListItemIcon)(_templateObject2$2 || (_templateObject2$2 = _taggedTemplateLiteral(["\n  min-width: 30px;\n"])));var useChange = function useChange(value, callback, t0) {
+}var StyledListItemButton = styled(ListItemButton)(function (_ref) {
+  var theme = _ref.theme;
+  return {
+    paddingLeft: 10,
+    paddingRight: 10,
+    borderRadius: '0.5rem',
+    fontWeight: 600,
+    '&.selected': {
+      backgroundColor: 'white'
+    },
+    '&.sub-item-selected': {
+      backgroundColor: alpha(theme.palette.primary.main, theme.palette.action.selectedOpacity)
+    },
+    '&:hover': {
+      backgroundColor: theme.palette.grey['100'],
+      '&.sub-item-selected': {
+        backgroundColor: alpha(theme.palette.primary.main, theme.palette.action.selectedOpacity)
+      }
+    }
+  };
+});
+var StyledListItemIcon = styled(ListItemIcon)(function (_ref2) {
+  var theme = _ref2.theme;
+  return {
+    color: theme.palette.grey['600'],
+    minWidth: 0,
+    fontSize: 8,
+    '&.is-sub-item': {
+      opacity: 0.3
+    },
+    '&.selected, &.sub-item-selected': {
+      color: theme.palette.primary.main,
+      opacity: 1
+    }
+  };
+});
+var StyledListItemText = styled(ListItemText)(function (_ref3) {
+  var theme = _ref3.theme;
+  return {
+    color: theme.palette.grey['700'],
+    '.MuiTypography-root': {
+      fontWeight: 600
+    },
+    '&.selected, &.sub-item-selected': {
+      color: theme.palette.primary.main
+    }
+  };
+});
+var StyledExpandMore = styled(ExpandMore)(function (_ref4) {
+  var theme = _ref4.theme;
+  return {
+    marginTop: 'auto',
+    marginBottom: 'auto',
+    '@keyframes open': {
+      '0%': {
+        transform: 'rotate(0deg)'
+      },
+      '100%': {
+        transform: 'rotate(180deg)'
+      }
+    },
+    '@keyframes close': {
+      '0%': {
+        transform: 'rotate(180deg)'
+      },
+      '100%': {
+        transform: 'rotate(0deg)'
+      }
+    },
+    '&.sub-item-selected': {
+      color: theme.palette.primary.main
+    }
+  };
+});var useChange = function useChange(value, callback, t0) {
   var skipFirst = t0 === undefined ? false : t0;
   var _React$useState = React.useState(skipFirst ? false : "|||||skip|||||first|||||"),
     _React$useState2 = _slicedToArray(_React$useState, 2),
@@ -142,11 +213,94 @@ var StyledListItemIcon = styled(ListItemIcon)(_templateObject2$2 || (_templateOb
     _setValue(value);
     callback();
   }
-};var _SideMenuListItem = function SideMenuListItem(t0) {
-  var $ = c(48);
+};function getDefaultExportFromCjs (x) {
+	return x && x.__esModule && Object.prototype.hasOwnProperty.call(x, 'default') ? x['default'] : x;
+}var classnames = {exports: {}};/*!
+	Copyright (c) 2018 Jed Watson.
+	Licensed under the MIT License (MIT), see
+	http://jedwatson.github.io/classnames
+*/
+
+var hasRequiredClassnames;
+
+function requireClassnames () {
+	if (hasRequiredClassnames) return classnames.exports;
+	hasRequiredClassnames = 1;
+	(function (module) {
+		/* global define */
+
+		(function () {
+
+			var hasOwn = {}.hasOwnProperty;
+
+			function classNames () {
+				var classes = '';
+
+				for (var i = 0; i < arguments.length; i++) {
+					var arg = arguments[i];
+					if (arg) {
+						classes = appendClass(classes, parseValue(arg));
+					}
+				}
+
+				return classes;
+			}
+
+			function parseValue (arg) {
+				if (typeof arg === 'string' || typeof arg === 'number') {
+					return arg;
+				}
+
+				if (typeof arg !== 'object') {
+					return '';
+				}
+
+				if (Array.isArray(arg)) {
+					return classNames.apply(null, arg);
+				}
+
+				if (arg.toString !== Object.prototype.toString && !arg.toString.toString().includes('[native code]')) {
+					return arg.toString();
+				}
+
+				var classes = '';
+
+				for (var key in arg) {
+					if (hasOwn.call(arg, key) && arg[key]) {
+						classes = appendClass(classes, key);
+					}
+				}
+
+				return classes;
+			}
+
+			function appendClass (value, newClass) {
+				if (!newClass) {
+					return value;
+				}
+			
+				if (value) {
+					return value + ' ' + newClass;
+				}
+			
+				return value + newClass;
+			}
+
+			if (module.exports) {
+				classNames.default = classNames;
+				module.exports = classNames;
+			} else {
+				window.classNames = classNames;
+			}
+		}()); 
+	} (classnames));
+	return classnames.exports;
+}var classnamesExports = requireClassnames();
+var classNames = /*@__PURE__*/getDefaultExportFromCjs(classnamesExports);var _SideMenuListItem = function SideMenuListItem(t0) {
+  var $ = c(57);
   var info = t0.info,
     badgeVariant = t0.badgeVariant,
-    expandedBackgroundColor = t0.expandedBackgroundColor;
+    isSubItem = t0.isSubItem;
   var location = useLocation();
   var navigate = useNavigate();
   var _useState = useState(false),
@@ -157,9 +311,52 @@ var StyledListItemIcon = styled(ListItemIcon)(_templateObject2$2 || (_templateOb
     _useState4 = _slicedToArray(_useState3, 2),
     isExpand = _useState4[0],
     setIsExpand = _useState4[1];
+  var selected = isExpandable ? false : info.uri === location.pathname;
   var t1;
-  if ($[0] !== info.items || $[1] !== location.pathname) {
-    t1 = function t1() {
+  bb0: {
+    if (info.items) {
+      var _t;
+      if ($[0] !== info.items || $[1] !== location.pathname) {
+        var _t2;
+        if ($[3] !== location.pathname) {
+          _t2 = function _t2(item) {
+            return item.uri === location.pathname;
+          };
+          $[3] = location.pathname;
+          $[4] = _t2;
+        } else {
+          _t2 = $[4];
+        }
+        _t = info.items.some(_t2);
+        $[0] = info.items;
+        $[1] = location.pathname;
+        $[2] = _t;
+      } else {
+        _t = $[2];
+      }
+      t1 = _t;
+      break bb0;
+    }
+    t1 = false;
+  }
+  var subItemSelected = t1;
+  var t2 = selected && "selected";
+  var t3 = subItemSelected && "sub-item-selected";
+  var t4 = isSubItem && "is-sub-item";
+  var t5;
+  if ($[5] !== t2 || $[6] !== t3 || $[7] !== t4) {
+    t5 = classNames(t2, t3, t4);
+    $[5] = t2;
+    $[6] = t3;
+    $[7] = t4;
+    $[8] = t5;
+  } else {
+    t5 = $[8];
+  }
+  var defaultClassName = t5;
+  var t6;
+  if ($[9] !== info.items || $[10] !== location.pathname) {
+    t6 = function t6() {
       setIsExpandable(!!info.items && info.items.length > 0);
       if (info.items && info.items.find(function (info_0) {
         return location.pathname === info_0.uri;
@@ -167,16 +364,16 @@ var StyledListItemIcon = styled(ListItemIcon)(_templateObject2$2 || (_templateOb
         setIsExpand(true);
       }
     };
-    $[0] = info.items;
-    $[1] = location.pathname;
-    $[2] = t1;
+    $[9] = info.items;
+    $[10] = location.pathname;
+    $[11] = t6;
   } else {
-    t1 = $[2];
+    t6 = $[11];
   }
-  useChange(info, t1);
-  var t2;
-  if ($[3] !== info.items || $[4] !== info.uri || $[5] !== isExpand || $[6] !== isExpandable || $[7] !== location.pathname) {
-    t2 = function t2() {
+  useChange(info, t6);
+  var t7;
+  if ($[12] !== info.items || $[13] !== info.uri || $[14] !== isExpand || $[15] !== isExpandable || $[16] !== location.pathname) {
+    t7 = function t7() {
       if (isExpandable && isExpand != null) {
         if (info.uri !== location.pathname) {
           if (info.items && !info.items.find(function (info_1) {
@@ -196,78 +393,71 @@ var StyledListItemIcon = styled(ListItemIcon)(_templateObject2$2 || (_templateOb
         }
       }
     };
-    $[3] = info.items;
-    $[4] = info.uri;
-    $[5] = isExpand;
-    $[6] = isExpandable;
-    $[7] = location.pathname;
-    $[8] = t2;
+    $[12] = info.items;
+    $[13] = info.uri;
+    $[14] = isExpand;
+    $[15] = isExpandable;
+    $[16] = location.pathname;
+    $[17] = t7;
   } else {
-    t2 = $[8];
+    t7 = $[17];
   }
-  useChange(location.pathname, t2);
-  var t3;
-  if ($[9] !== info.uri || $[10] !== isExpandable || $[11] !== navigate) {
-    t3 = isExpandable ? function () {
+  useChange(location.pathname, t7);
+  var t8;
+  if ($[18] !== info.uri || $[19] !== isExpandable || $[20] !== navigate) {
+    t8 = isExpandable ? function () {
       return setIsExpand(_temp$3);
     } : function () {
       return info.uri && navigate(info.uri);
     };
-    $[9] = info.uri;
-    $[10] = isExpandable;
-    $[11] = navigate;
-    $[12] = t3;
+    $[18] = info.uri;
+    $[19] = isExpandable;
+    $[20] = navigate;
+    $[21] = t8;
   } else {
-    t3 = $[12];
+    t8 = $[21];
   }
-  var t4 = isExpandable ? false : info.uri === location.pathname;
-  var t5 = isExpandable && isExpand ? expandedBackgroundColor : undefined;
-  var t6;
-  if ($[13] !== t5) {
-    t6 = {
-      backgroundColor: t5
-    };
-    $[13] = t5;
-    $[14] = t6;
-  } else {
-    t6 = $[14];
-  }
-  var t7;
-  if ($[15] !== info.icon) {
-    t7 = info.icon && /*#__PURE__*/React.createElement(Icon, {
+  var t9;
+  if ($[22] !== info.icon) {
+    t9 = info.icon ? /*#__PURE__*/React.createElement(Icon, {
       fontSize: "small"
-    }, info.icon);
-    $[15] = info.icon;
-    $[16] = t7;
+    }, info.icon) : /*#__PURE__*/React.createElement(Icon, {
+      fontSize: "inherit"
+    }, "fiber_manual_record");
+    $[22] = info.icon;
+    $[23] = t9;
   } else {
-    t7 = $[16];
+    t9 = $[23];
   }
-  var t8;
-  if ($[17] !== t7) {
-    t8 = /*#__PURE__*/React.createElement(StyledListItemIcon, null, t7);
-    $[17] = t7;
-    $[18] = t8;
-  } else {
-    t8 = $[18];
-  }
-  var t9 = info.depth === 1 ? 600 : undefined;
   var t10;
-  if ($[19] !== t9) {
-    t10 = {
-      primary: {
-        style: {
-          fontWeight: t9
-        }
-      }
-    };
-    $[19] = t9;
-    $[20] = t10;
+  if ($[24] !== defaultClassName || $[25] !== t9) {
+    t10 = /*#__PURE__*/React.createElement(Box, {
+      display: "flex",
+      flexDirection: "row",
+      alignItems: "center",
+      justifyContent: "center",
+      width: "18px"
+    }, /*#__PURE__*/React.createElement(StyledListItemIcon, {
+      className: defaultClassName
+    }, t9));
+    $[24] = defaultClassName;
+    $[25] = t9;
+    $[26] = t10;
   } else {
-    t10 = $[20];
+    t10 = $[26];
   }
   var t11;
-  if ($[21] !== badgeVariant || $[22] !== info.badge || $[23] !== info.badgeVariant || $[24] !== info.name) {
-    t11 = info.badge ? /*#__PURE__*/React.createElement(Badge, {
+  if ($[27] === Symbol["for"]("react.memo_cache_sentinel")) {
+    t11 = {
+      flex: 1
+    };
+    $[27] = t11;
+  } else {
+    t11 = $[27];
+  }
+  var t12;
+  if ($[28] !== badgeVariant || $[29] !== info.badge || $[30] !== info.badgeVariant || $[31] !== info.name) {
+    t12 = info.badge ? /*#__PURE__*/React.createElement(Badge, {
       badgeContent: info.badge,
       color: "error",
       variant: badgeVariant !== undefined ? badgeVariant : info.badgeVariant,
@@ -285,149 +475,147 @@ var StyledListItemIcon = styled(ListItemIcon)(_templateObject2$2 || (_templateOb
         }
       }
     }, /*#__PURE__*/React.createElement("div", null, info.name)) : info.name;
-    $[21] = badgeVariant;
-    $[22] = info.badge;
-    $[23] = info.badgeVariant;
-    $[24] = info.name;
-    $[25] = t11;
+    $[28] = badgeVariant;
+    $[29] = info.badge;
+    $[30] = info.badgeVariant;
+    $[31] = info.name;
+    $[32] = t12;
   } else {
-    t11 = $[25];
-  }
-  var t12;
-  if ($[26] !== t10 || $[27] !== t11) {
-    t12 = /*#__PURE__*/React.createElement(ListItemText, {
-      slotProps: t10
-    }, t11);
-    $[26] = t10;
-    $[27] = t11;
-    $[28] = t12;
-  } else {
-    t12 = $[28];
+    t12 = $[32];
   }
   var t13;
-  if ($[29] !== isExpand || $[30] !== isExpandable) {
-    t13 = isExpandable && /*#__PURE__*/React.createElement(StyledExpandMore, {
+  if ($[33] !== defaultClassName || $[34] !== t12) {
+    t13 = /*#__PURE__*/React.createElement(StyledListItemText, {
+      className: defaultClassName,
+      style: t11
+    }, t12);
+    $[33] = defaultClassName;
+    $[34] = t12;
+    $[35] = t13;
+  } else {
+    t13 = $[35];
+  }
+  var t14;
+  if ($[36] !== defaultClassName || $[37] !== isExpand || $[38] !== isExpandable) {
+    t14 = isExpandable && /*#__PURE__*/React.createElement(StyledExpandMore, {
+      className: defaultClassName,
       sx: {
         animation: "".concat(isExpand ? "open" : "close", " 0.1s linear"),
         transform: "rotate(".concat(isExpand ? 180 : 0, "deg)")
       }
     });
-    $[29] = isExpand;
-    $[30] = isExpandable;
-    $[31] = t13;
+    $[36] = defaultClassName;
+    $[37] = isExpand;
+    $[38] = isExpandable;
+    $[39] = t14;
   } else {
-    t13 = $[31];
-  }
-  var t14;
-  if ($[32] !== t12 || $[33] !== t13 || $[34] !== t3 || $[35] !== t4 || $[36] !== t6 || $[37] !== t8) {
-    t14 = /*#__PURE__*/React.createElement(ListItemButton, {
-      onClick: t3,
-      selected: t4,
-      style: t6
-    }, t8, t12, t13);
-    $[32] = t12;
-    $[33] = t13;
-    $[34] = t3;
-    $[35] = t4;
-    $[36] = t6;
-    $[37] = t8;
-    $[38] = t14;
-  } else {
-    t14 = $[38];
+    t14 = $[39];
   }
   var t15;
-  if ($[39] !== badgeVariant || $[40] !== expandedBackgroundColor || $[41] !== info.items || $[42] !== isExpand || $[43] !== isExpandable) {
-    t15 = isExpandable && /*#__PURE__*/React.createElement(Collapse, {
-      "in": isExpand,
-      style: {
-        backgroundColor: isExpand ? expandedBackgroundColor : undefined
-      }
+  if ($[40] !== t10 || $[41] !== t13 || $[42] !== t14) {
+    t15 = /*#__PURE__*/React.createElement(Box, {
+      display: "flex",
+      flexDirection: "row",
+      alignItems: "center",
+      width: "100%",
+      gap: 1.1
+    }, t10, t13, t14);
+    $[40] = t10;
+    $[41] = t13;
+    $[42] = t14;
+    $[43] = t15;
+  } else {
+    t15 = $[43];
+  }
+  var t16;
+  if ($[44] !== defaultClassName || $[45] !== selected || $[46] !== t15 || $[47] !== t8) {
+    t16 = /*#__PURE__*/React.createElement(StyledListItemButton, {
+      className: defaultClassName,
+      onClick: t8,
+      selected: selected
+    }, t15);
+    $[44] = defaultClassName;
+    $[45] = selected;
+    $[46] = t15;
+    $[47] = t8;
+    $[48] = t16;
+  } else {
+    t16 = $[48];
+  }
+  var t17;
+  if ($[49] !== badgeVariant || $[50] !== info.items || $[51] !== isExpand || $[52] !== isExpandable) {
+    t17 = isExpandable && /*#__PURE__*/React.createElement(Collapse, {
+      "in": isExpand
     }, info.items && info.items.map(function (subInfo, idx) {
       return /*#__PURE__*/React.createElement(_SideMenuListItem, {
         key: idx,
         badgeVariant: badgeVariant,
-        info: subInfo
+        info: subInfo,
+        isSubItem: true
       });
     }));
-    $[39] = badgeVariant;
-    $[40] = expandedBackgroundColor;
-    $[41] = info.items;
-    $[42] = isExpand;
-    $[43] = isExpandable;
-    $[44] = t15;
+    $[49] = badgeVariant;
+    $[50] = info.items;
+    $[51] = isExpand;
+    $[52] = isExpandable;
+    $[53] = t17;
   } else {
-    t15 = $[44];
+    t17 = $[53];
   }
-  var t16;
-  if ($[45] !== t14 || $[46] !== t15) {
-    t16 = /*#__PURE__*/React.createElement(React.Fragment, null, t14, t15);
-    $[45] = t14;
-    $[46] = t15;
-    $[47] = t16;
+  var t18;
+  if ($[54] !== t16 || $[55] !== t17) {
+    t18 = /*#__PURE__*/React.createElement(React.Fragment, null, t16, t17);
+    $[54] = t16;
+    $[55] = t17;
+    $[56] = t18;
   } else {
-    t16 = $[47];
+    t18 = $[56];
   }
-  return t16;
+  return t18;
 };
 function _temp$3(old) {
   return !old;
 }var _templateObject$3;
-var StyledList = styled(List)(_templateObject$3 || (_templateObject$3 = _taggedTemplateLiteral(["\n  padding: 0;\n"])));var SideMenuList = function SideMenuList(t0) {
-  var $ = c(15);
+var StyledList = styled(List)(_templateObject$3 || (_templateObject$3 = _taggedTemplateLiteral(["\n  padding: 0 10px;\n"])));var SideMenuList = function SideMenuList(t0) {
+  var $ = c(9);
   var list = t0.list,
     badgeVariant = t0.badgeVariant;
-  var theme = useTheme();
   var T0;
   var t1;
-  if ($[0] !== badgeVariant || $[1] !== list || $[2] !== theme.palette.action.selectedOpacity || $[3] !== theme.palette.primary.main) {
+  if ($[0] !== badgeVariant || $[1] !== list) {
     var finalList = list.map(_temp2$2);
-    var _t = theme.palette.action.selectedOpacity / 2;
-    var t3;
-    if ($[6] !== _t || $[7] !== theme.palette.primary.main) {
-      t3 = alpha(theme.palette.primary.main, _t);
-      $[6] = _t;
-      $[7] = theme.palette.primary.main;
-      $[8] = t3;
-    } else {
-      t3 = $[8];
-    }
-    var expandedBackgroundColor = t3;
     T0 = StyledList;
-    var t4;
-    if ($[9] !== badgeVariant || $[10] !== expandedBackgroundColor) {
-      t4 = function t4(info, idx_0) {
+    var _t;
+    if ($[4] !== badgeVariant) {
+      _t = function _t(info, idx_0) {
         return /*#__PURE__*/React.createElement(_SideMenuListItem, {
           key: idx_0,
           info: info,
-          badgeVariant: badgeVariant,
-          expandedBackgroundColor: expandedBackgroundColor
+          badgeVariant: badgeVariant
         });
       };
-      $[9] = badgeVariant;
-      $[10] = expandedBackgroundColor;
-      $[11] = t4;
+      $[4] = badgeVariant;
+      $[5] = _t;
     } else {
-      t4 = $[11];
+      _t = $[5];
     }
-    t1 = finalList.map(t4);
+    t1 = finalList.map(_t);
     $[0] = badgeVariant;
     $[1] = list;
-    $[2] = theme.palette.action.selectedOpacity;
-    $[3] = theme.palette.primary.main;
-    $[4] = T0;
-    $[5] = t1;
+    $[2] = T0;
+    $[3] = t1;
   } else {
-    T0 = $[4];
-    t1 = $[5];
+    T0 = $[2];
+    t1 = $[3];
   }
   var t2;
-  if ($[12] !== T0 || $[13] !== t1) {
+  if ($[6] !== T0 || $[7] !== t1) {
     t2 = /*#__PURE__*/React.createElement(T0, null, t1);
-    $[12] = T0;
-    $[13] = t1;
-    $[14] = t2;
+    $[6] = T0;
+    $[7] = t1;
+    $[8] = t2;
   } else {
-    t2 = $[14];
+    t2 = $[8];
   }
   return t2;
 };
@@ -442,10 +630,10 @@ function _temp2$2(item) {
 var StyledSimpleBar = styled(SimpleBar)(_templateObject$2 || (_templateObject$2 = _taggedTemplateLiteral(["\n  max-height: 100%;\n"])));
 var StyledLogoContainerBox = styled(Box)(function (_ref) {
   var theme = _ref.theme;
-  return theme.unstable_sx({
-    borderBottom: 'thin solid #f5f5f5',
-    color: 'text.primary'
-  });
+  return {
+    borderBottom: 'thin solid transparent',
+    color: theme.palette.text.primary
+  };
 });var SideMenu = function SideMenu(t0) {
   var $ = c(8);
   var logo = t0.logo,
@@ -575,7 +763,7 @@ function _temp$1(letter, idx) {
 function _temp2$1(letter_0, idx_0) {
   return "".concat(idx_0 > 0 ? "_" : "").concat(letter_0.toLowerCase());
 }var _templateObject, _templateObject2;
-var SIDE_MENU_WIDTH = 220;
+var SIDE_MENU_WIDTH = 240;
 var SCREENS = ['xs', 'sm', 'md', 'lg', 'xl'];
 var _getNextScreen = function _getNextScreen(screen) {
   if (screen === 'xs') return 'sm';else if (screen === 'sm') return 'md';else if (screen === 'md') return 'lg';else return 'xl';
@@ -962,30 +1150,29 @@ var DefaultLayout = function DefaultLayout(t0) {
 var StyledContainerBox = styled(Box)(_templateObject || (_templateObject = _taggedTemplateLiteral(["\n  display: flex;\n  height: 100%;\n"])));
 var StyledAppBar = styled(AppBar)(function (_ref) {
   var theme = _ref.theme;
-  return theme.unstable_sx({
+  return {
     backdropFilter: 'blur(20px)',
     backgroundColor: 'rgba(255, 255, 255, 0.7)',
-    color: 'text.primary',
-    borderBottom: 'thin solid #f5f5f5'
-  });
+    color: theme.palette.text.primary,
+    boxShadow: "\n    rgba(0, 0, 0, 0) 0px 0px 0px 0px,\n    rgba(0, 0, 0, 0) 0px 0px 0px 0px,\n    rgba(0, 0, 0, 0) 0px 0px 0px 0px,\n    rgba(0, 0, 0, 0) 0px 0px 0px 0px,\n    rgba(0, 0, 0, 0.1) 0px 1px 3px 0px,\n    rgba(0, 0, 0, 0.1) 0px 1px 2px -1px\n  "
+  };
 });
-var StyledSideMenuTemporaryDrawer = styled(Drawer)(function (_ref2) {
-  var theme = _ref2.theme;
-  return theme.unstable_sx({
+var StyledSideMenuTemporaryDrawer = styled(Drawer)(function () {
+  return {
     '& .MuiDrawer-paper': {
       boxSizing: 'border-box',
       width: SIDE_MENU_WIDTH
     }
-  });
+  };
 });
-var StyledSideMenuPermanentDrawer = styled(Drawer)(function (_ref3) {
-  var theme = _ref3.theme;
-  return theme.unstable_sx({
+var StyledSideMenuPermanentDrawer = styled(Drawer)(function () {
+  return {
     '& .MuiDrawer-paper': {
       boxSizing: 'border-box',
-      width: SIDE_MENU_WIDTH
+      width: SIDE_MENU_WIDTH,
+      borderRight: '1px solid #e5e5e5'
     }
-  });
+  };
 });
 var StyledMainContentDiv = styled('div')(_templateObject2 || (_templateObject2 = _taggedTemplateLiteral(["\n  display: flex;\n  flex-direction: column;\n  flex: 1;\n"])));
 function _temp(m) {

@@ -7,7 +7,7 @@ import Title from './Title.private';
 import { type DefaultLayoutProps as Props, type MenuItem } from './DefaultLayout.types';
 import { useChange } from '../@common';
 
-const SIDE_MENU_WIDTH = 220;
+const SIDE_MENU_WIDTH = 240;
 const SCREENS = ['xs', 'sm', 'md', 'lg', 'xl'];
 
 const _getNextScreen = (screen: 'xs' | 'sm' | 'md' | 'lg'): 'sm' | 'md' | 'lg' | 'xl' => {
@@ -215,26 +215,31 @@ const StyledContainerBox = styled(Box)`
   height: 100%;
 `;
 
-const StyledAppBar = styled(AppBar)(({ theme }) =>
-  theme.unstable_sx({
-    backdropFilter: 'blur(20px)',
-    backgroundColor: 'rgba(255, 255, 255, 0.7)',
-    color: 'text.primary',
-    borderBottom: 'thin solid #f5f5f5',
-  })
-);
+const StyledAppBar = styled(AppBar)(({ theme }) => ({
+  backdropFilter: 'blur(20px)',
+  backgroundColor: 'rgba(255, 255, 255, 0.7)',
+  color: theme.palette.text.primary,
+  boxShadow: `
+    rgba(0, 0, 0, 0) 0px 0px 0px 0px,
+    rgba(0, 0, 0, 0) 0px 0px 0px 0px,
+    rgba(0, 0, 0, 0) 0px 0px 0px 0px,
+    rgba(0, 0, 0, 0) 0px 0px 0px 0px,
+    rgba(0, 0, 0, 0.1) 0px 1px 3px 0px,
+    rgba(0, 0, 0, 0.1) 0px 1px 2px -1px
+  `,
+}));
 
-const StyledSideMenuTemporaryDrawer = styled(Drawer)(({ theme }) =>
-  theme.unstable_sx({
-    '& .MuiDrawer-paper': { boxSizing: 'border-box', width: SIDE_MENU_WIDTH },
-  })
-);
+const StyledSideMenuTemporaryDrawer = styled(Drawer)(() => ({
+  '& .MuiDrawer-paper': { boxSizing: 'border-box', width: SIDE_MENU_WIDTH },
+}));
 
-const StyledSideMenuPermanentDrawer = styled(Drawer)(({ theme }) =>
-  theme.unstable_sx({
-    '& .MuiDrawer-paper': { boxSizing: 'border-box', width: SIDE_MENU_WIDTH },
-  })
-);
+const StyledSideMenuPermanentDrawer = styled(Drawer)(() => ({
+  '& .MuiDrawer-paper': {
+    boxSizing: 'border-box',
+    width: SIDE_MENU_WIDTH,
+    borderRight: '1px solid #e5e5e5',
+  },
+}));
 
 const StyledMainContentDiv = styled('div')`
   display: flex;

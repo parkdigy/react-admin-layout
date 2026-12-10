@@ -2,15 +2,8 @@ import React from 'react';
 import SideMenuListItem from '../SideMenuListItem.private';
 import { type SideMenuListProps } from './SideMenuList.types';
 import { StyledList } from './SideMenuList.style';
-import { alpha, useTheme } from '@mui/material';
 
 const SideMenuList = ({ list, badgeVariant }: SideMenuListProps) => {
-  /********************************************************************************************************************
-   * Use
-   * ******************************************************************************************************************/
-
-  const theme = useTheme();
-
   /********************************************************************************************************************
    * Variable
    * ******************************************************************************************************************/
@@ -22,8 +15,6 @@ const SideMenuList = ({ list, badgeVariant }: SideMenuListProps) => {
       : undefined,
   }));
 
-  const expandedBackgroundColor = alpha(theme.palette.primary.main, theme.palette.action.selectedOpacity / 2);
-
   /********************************************************************************************************************
    * Render
    * ******************************************************************************************************************/
@@ -31,12 +22,7 @@ const SideMenuList = ({ list, badgeVariant }: SideMenuListProps) => {
   return (
     <StyledList>
       {finalList.map((info, idx) => (
-        <SideMenuListItem
-          key={idx}
-          info={info}
-          badgeVariant={badgeVariant}
-          expandedBackgroundColor={expandedBackgroundColor}
-        />
+        <SideMenuListItem key={idx} info={info} badgeVariant={badgeVariant} />
       ))}
     </StyledList>
   );

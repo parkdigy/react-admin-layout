@@ -1,11 +1,17 @@
-import React, { useState } from 'react';
-import { ListItemButton, Icon, ListItemText, Badge, Collapse } from '@mui/material';
+import React, { useMemo, useState } from 'react';
+import { Icon, Badge, Collapse, Box } from '@mui/material';
 import { useLocation, useNavigate } from 'react-router';
 import { type SideMenuListItemProps } from './SideMenuListItem.types';
-import { StyledExpandMore, StyledListItemIcon } from './SideMenuListItem.style';
+import {
+  StyledExpandMore,
+  StyledListItemButton,
+  StyledListItemIcon,
+  StyledListItemText,
+} from './SideMenuListItem.style';
 import { useChange } from '../../@common';
+import classNames from 'classnames';
 
-const SideMenuListItem = ({ info, badgeVariant, expandedBackgroundColor }: SideMenuListItemProps) => {
+const SideMenuListItem = ({ info, badgeVariant, isSubItem }: SideMenuListItemProps) => {
   /********************************************************************************************************************
    * Use
    * ******************************************************************************************************************/
@@ -19,6 +25,28 @@ const SideMenuListItem = ({ info, badgeVariant, expandedBackgroundColor }: SideM
 
   const [isExpandable, setIsExpandable] = useState<boolean>(false);
   const [isExpand, setIsExpand] = useState<boolean>(false);
+
+  /********************************************************************************************************************
+   * Variable
+   * ******************************************************************************************************************/
+
+  const selected = isExpandable ? false : info.uri === location.pathname;
+
+  /********************************************************************************************************************
+   * Memo
+   * ******************************************************************************************************************/
+
+  const subItemSelected = useMemo(() => {
+    if (info.items) {
+      return info.items.some((item) => item.uri === location.pathname);
+    }
+    return false;
+  }, [info.items, location.pathname]);
+
+  const defaultClassName = useMemo(
+    () => classNames(selected && 'selected', subItemSelected && 'sub-item-selected', isSubItem && 'is-sub-item'),
+    [selected, subItemSelected, isSubItem]
+  );
 
   /********************************************************************************************************************
    * Effect
@@ -55,45 +83,56 @@ const SideMenuListItem = ({ info, badgeVariant, expandedBackgroundColor }: SideM
 
   return (
     <>
-      <ListItemButton
+      <StyledListItemButton
+        className={defaultClassName}
         onClick={isExpandable ? () => setIsExpand((old) => !old) : () => info.uri && navigate(info.uri)}
-        selected={isExpandable ? false : info.uri === location.pathname}
-        style={{
-          backgroundColor: isExpandable && isExpand ? expandedBackgroundColor : undefined,
-        }}
+        selected={selected}
       >
-        <StyledListItemIcon>{info.icon && <Icon fontSize='small'>{info.icon}</Icon>}</StyledListItemIcon>
-        <ListItemText slotProps={{ primary: { style: { fontWeight: info.depth === 1 ? 600 : undefined } } }}>
-          {info.badge ? (
-            <Badge
-              badgeContent={info.badge}
-              color='error'
-              variant={badgeVariant !== undefined ? badgeVariant : info.badgeVariant}
-              anchorOrigin={{ horizontal: 'left', vertical: 'top' }}
-              slotProps={{
-                badge: { style: { left: '100%', top: '50%', transform: 'scale(.8) translate(10px, -50%)' } },
-              }}
-            >
-              <div>{info.name}</div>
-            </Badge>
-          ) : (
-            info.name
-          )}
-        </ListItemText>
+        <Box display='flex' flexDirection='row' alignItems='center' width='100%' gap={1.1}>
+          <Box display='flex' flexDirection='row' alignItems='center' justifyContent='center' width='18px'>
+            <StyledListItemIcon className={defaultClassName}>
+              {info.icon ? (
+                <Icon fontSize='small'>{info.icon}</Icon>
+              ) : (
+                <Icon fontSize='inherit'>fiber_manual_record</Icon>
+              )}
+            </StyledListItemIcon>
+          </Box>
+          <StyledListItemText className={defaultClassName} style={{ flex: 1 }}>
+            {info.badge ? (
+              <Badge
+                badgeContent={info.badge}
+                color='error'
+                variant={badgeVariant !== undefined ? badgeVariant : info.badgeVariant}
+                anchorOrigin={{ horizontal: 'left', vertical: 'top' }}
+                slotProps={{
+                  badge: { style: { left: '100%', top: '50%', transform: 'scale(.8) translate(10px, -50%)' } },
+                }}
+              >
+                <div>{info.name}</div>
+              </Badge>
+            ) : (
+              info.name
+            )}
+          </StyledListItemText>
 
-        {isExpandable && (
-          <StyledExpandMore
-            sx={{
-              animation: `${isExpand ? 'open' : 'close'} 0.1s linear`,
-              transform: `rotate(${isExpand ? 180 : 0}deg)`,
-            }}
-          />
-        )}
-      </ListItemButton>
+          {isExpandable && (
+            <StyledExpandMore
+              className={defaultClassName}
+              sx={{
+                animation: `${isExpand ? 'open' : 'close'} 0.1s linear`,
+                transform: `rotate(${isExpand ? 180 : 0}deg)`,
+              }}
+            />
+          )}
+        </Box>
+      </StyledListItemButton>
       {isExpandable && (
-        <Collapse in={isExpand} style={{ backgroundColor: isExpand ? expandedBackgroundColor : undefined }}>
+        <Collapse in={isExpand}>
           {info.items &&
-            info.items.map((subInfo, idx) => <SideMenuListItem key={idx} badgeVariant={badgeVariant} info={subInfo} />)}
+            info.items.map((subInfo, idx) => (
+              <SideMenuListItem key={idx} badgeVariant={badgeVariant} info={subInfo} isSubItem />
+            ))}
         </Collapse>
       )}
     </>
