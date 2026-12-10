@@ -4,18 +4,18 @@ import { Box, TextField } from '@mui/material';
 
 const SignIn = () => {
   return (
-    <Card sx={{ width: { xs: 300, sm: 400 } }}>
+    <Card sx={{ width: { xs: 300, sm: 400 }, borderRadius: 4, p: 2 }}>
       <CardHeader title='Login' subheader='로그인' />
       <CardContent>
         <Box component='form'>
-          <Grid container spacing={2} direction='column'>
-            <Grid>
+          <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
+            <Box sx={{ flex: 1 }}>
               <TextField type='email' label='이메일' required fullWidth />
-            </Grid>
-            <Grid>
+            </Box>
+            <Box sx={{ flex: 1 }}>
               <TextField type='password' label='비밀번호' required fullWidth />
-            </Grid>
-          </Grid>
+            </Box>
+          </Box>
         </Box>
       </CardContent>
       <CardActions disableSpacing sx={{ pt: 0 }}>

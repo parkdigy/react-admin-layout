@@ -88,8 +88,16 @@ const SideMenuListItem = ({ info, badgeVariant, isSubItem }: SideMenuListItemPro
         onClick={isExpandable ? () => setIsExpand((old) => !old) : () => info.uri && navigate(info.uri)}
         selected={selected}
       >
-        <Box display='flex' flexDirection='row' alignItems='center' width='100%' gap={1.1}>
-          <Box display='flex' flexDirection='row' alignItems='center' justifyContent='center' width='18px'>
+        <Box sx={{ display: 'flex', flexDirection: 'row', alignItems: 'center', width: '100%', gap: 1.1 }}>
+          <Box
+            sx={{
+              display: 'flex',
+              flexDirection: 'row',
+              alignItems: 'center',
+              justifyContent: 'center',
+              width: '18px',
+            }}
+          >
             <StyledListItemIcon className={defaultClassName}>
               {info.icon ? (
                 <Icon fontSize='small'>{info.icon}</Icon>
@@ -98,7 +106,7 @@ const SideMenuListItem = ({ info, badgeVariant, isSubItem }: SideMenuListItemPro
               )}
             </StyledListItemIcon>
           </Box>
-          <StyledListItemText className={defaultClassName} style={{ flex: 1 }}>
+          <StyledListItemText className={defaultClassName} sx={{ flex: 1 }}>
             {info.badge ? (
               <Badge
                 badgeContent={info.badge}
