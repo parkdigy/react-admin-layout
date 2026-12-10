@@ -143,7 +143,7 @@ function _unsupportedIterableToArray(r, a) {
     '&.sub-item-selected': {
       backgroundColor: alpha(theme.palette.primary.main, theme.palette.action.selectedOpacity)
     },
-    '&:hover': {
+    '&:hover, &.selected:hover': {
       backgroundColor: theme.palette.grey['100'],
       '&.sub-item-selected': {
         backgroundColor: alpha(theme.palette.primary.main, theme.palette.action.selectedOpacity)
