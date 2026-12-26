@@ -31,6 +31,7 @@ export interface DefaultLayoutProps {
   logo: ReactNode;
   badgeVariant?: BadgeProps['variant'];
   menu?: MenuItem[];
+  appBarTitle?: ReactNode;
   appBarControl?: ReactNode;
   menuHideScreen?: 'xs' | 'sm' | 'md' | 'lg';
 }

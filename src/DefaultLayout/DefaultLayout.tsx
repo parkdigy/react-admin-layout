@@ -17,7 +17,15 @@ const _getNextScreen = (screen: 'xs' | 'sm' | 'md' | 'lg'): 'sm' | 'md' | 'lg' |
   else return 'xl';
 };
 
-const DefaultLayout = ({ children, logo, badgeVariant, menu, menuHideScreen = 'sm', appBarControl }: Props) => {
+const DefaultLayout = ({
+  children,
+  logo,
+  badgeVariant,
+  menu,
+  menuHideScreen = 'sm',
+  appBarTitle,
+  appBarControl,
+}: Props) => {
   /********************************************************************************************************************
    * Use
    * ******************************************************************************************************************/
@@ -152,16 +160,20 @@ const DefaultLayout = ({ children, logo, badgeVariant, menu, menuHideScreen = 's
           >
             <MenuIcon />
           </IconButton>
-          <Typography variant='h6' noWrap component='div' sx={{ flexGrow: 1 }}>
-            {titleData && (
-              <Title
-                title={titleData.name}
-                icon={titleData.icon}
-                headTitle={titleData.parentName}
-                headIcon={titleData.parentIcon}
-              />
-            )}
-          </Typography>
+          {appBarTitle ? (
+            <Box sx={{ flexGrow: 1 }}>{appBarTitle}</Box>
+          ) : (
+            <Typography variant='h6' noWrap component='div' sx={{ flexGrow: 1 }}>
+              {titleData && (
+                <Title
+                  title={titleData.name}
+                  icon={titleData.icon}
+                  headTitle={titleData.parentName}
+                  headIcon={titleData.parentIcon}
+                />
+              )}
+            </Typography>
+          )}
           {appBarControl}
         </Toolbar>
       </StyledAppBar>

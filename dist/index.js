@@ -796,12 +796,13 @@ var _getNextScreen = function _getNextScreen(screen) {
   if (screen === 'xs') return 'sm';else if (screen === 'sm') return 'md';else if (screen === 'md') return 'lg';else return 'xl';
 };
 var DefaultLayout = function DefaultLayout(t0) {
-  var $ = compilerRuntime.c(67);
+  var $ = compilerRuntime.c(65);
   var children = t0.children,
     logo = t0.logo,
     badgeVariant = t0.badgeVariant,
     menu = t0.menu,
     t1 = t0.menuHideScreen,
+    appBarTitle = t0.appBarTitle,
     appBarControl = t0.appBarControl;
   var menuHideScreen = t1 === undefined ? "sm" : t1;
   var location = reactRouter.useLocation();
@@ -989,181 +990,171 @@ var DefaultLayout = function DefaultLayout(t0) {
     t15 = $[24];
   }
   var t16;
-  if ($[25] === Symbol["for"]("react.memo_cache_sentinel")) {
-    t16 = {
-      flexGrow: 1
-    };
-    $[25] = t16;
-  } else {
-    t16 = $[25];
-  }
-  var t17;
-  if ($[26] !== titleData) {
-    t17 = titleData && /*#__PURE__*/React.createElement(Title, {
+  if ($[25] !== appBarTitle || $[26] !== titleData) {
+    t16 = appBarTitle ? /*#__PURE__*/React.createElement(material.Box, {
+      sx: {
+        flexGrow: 1
+      }
+    }, appBarTitle) : /*#__PURE__*/React.createElement(material.Typography, {
+      variant: "h6",
+      noWrap: true,
+      component: "div",
+      sx: {
+        flexGrow: 1
+      }
+    }, titleData && /*#__PURE__*/React.createElement(Title, {
       title: titleData.name,
       icon: titleData.icon,
       headTitle: titleData.parentName,
       headIcon: titleData.parentIcon
-    });
+    }));
+    $[25] = appBarTitle;
     $[26] = titleData;
-    $[27] = t17;
+    $[27] = t16;
   } else {
-    t17 = $[27];
+    t16 = $[27];
+  }
+  var t17;
+  if ($[28] !== appBarControl || $[29] !== t15 || $[30] !== t16) {
+    t17 = /*#__PURE__*/React.createElement(material.Toolbar, null, t15, t16, appBarControl);
+    $[28] = appBarControl;
+    $[29] = t15;
+    $[30] = t16;
+    $[31] = t17;
+  } else {
+    t17 = $[31];
   }
   var t18;
-  if ($[28] !== t17) {
-    t18 = /*#__PURE__*/React.createElement(material.Typography, {
-      variant: "h6",
-      noWrap: true,
-      component: "div",
-      sx: t16
-    }, t17);
-    $[28] = t17;
-    $[29] = t18;
-  } else {
-    t18 = $[29];
-  }
-  var t19;
-  if ($[30] !== appBarControl || $[31] !== t15 || $[32] !== t18) {
-    t19 = /*#__PURE__*/React.createElement(material.Toolbar, null, t15, t18, appBarControl);
-    $[30] = appBarControl;
-    $[31] = t15;
-    $[32] = t18;
-    $[33] = t19;
-  } else {
-    t19 = $[33];
-  }
-  var t20;
-  if ($[34] !== appBarSx || $[35] !== t19) {
-    t20 = /*#__PURE__*/React.createElement(StyledAppBar, {
+  if ($[32] !== appBarSx || $[33] !== t17) {
+    t18 = /*#__PURE__*/React.createElement(StyledAppBar, {
       position: "fixed",
       elevation: 0,
       sx: appBarSx
-    }, t19);
-    $[34] = appBarSx;
-    $[35] = t19;
-    $[36] = t20;
+    }, t17);
+    $[32] = appBarSx;
+    $[33] = t17;
+    $[34] = t18;
   } else {
-    t20 = $[36];
+    t18 = $[34];
   }
-  var t21;
-  if ($[37] === Symbol["for"]("react.memo_cache_sentinel")) {
-    t21 = {
+  var t19;
+  if ($[35] === Symbol["for"]("react.memo_cache_sentinel")) {
+    t19 = {
       keepMounted: true
     };
-    $[37] = t21;
+    $[35] = t19;
   } else {
-    t21 = $[37];
+    t19 = $[35];
+  }
+  var t20;
+  if ($[36] !== badgeVariant || $[37] !== logo || $[38] !== menu) {
+    t20 = menu && /*#__PURE__*/React.createElement(SideMenu, {
+      logo: logo,
+      badgeVariant: badgeVariant,
+      list: menu
+    });
+    $[36] = badgeVariant;
+    $[37] = logo;
+    $[38] = menu;
+    $[39] = t20;
+  } else {
+    t20 = $[39];
+  }
+  var t21;
+  if ($[40] !== isMobileOpen || $[41] !== sideMenuTemporaryDrawerSx || $[42] !== t20) {
+    t21 = /*#__PURE__*/React.createElement(StyledSideMenuTemporaryDrawer, {
+      variant: "temporary",
+      open: isMobileOpen,
+      onClose: toggleIsMobileOpen,
+      sx: sideMenuTemporaryDrawerSx,
+      ModalProps: t19
+    }, t20);
+    $[40] = isMobileOpen;
+    $[41] = sideMenuTemporaryDrawerSx;
+    $[42] = t20;
+    $[43] = t21;
+  } else {
+    t21 = $[43];
   }
   var t22;
-  if ($[38] !== badgeVariant || $[39] !== logo || $[40] !== menu) {
+  if ($[44] !== badgeVariant || $[45] !== logo || $[46] !== menu) {
     t22 = menu && /*#__PURE__*/React.createElement(SideMenu, {
       logo: logo,
       badgeVariant: badgeVariant,
       list: menu
     });
-    $[38] = badgeVariant;
-    $[39] = logo;
-    $[40] = menu;
-    $[41] = t22;
+    $[44] = badgeVariant;
+    $[45] = logo;
+    $[46] = menu;
+    $[47] = t22;
   } else {
-    t22 = $[41];
+    t22 = $[47];
   }
   var t23;
-  if ($[42] !== isMobileOpen || $[43] !== sideMenuTemporaryDrawerSx || $[44] !== t22) {
-    t23 = /*#__PURE__*/React.createElement(StyledSideMenuTemporaryDrawer, {
-      variant: "temporary",
-      open: isMobileOpen,
-      onClose: toggleIsMobileOpen,
-      sx: sideMenuTemporaryDrawerSx,
-      ModalProps: t21
-    }, t22);
-    $[42] = isMobileOpen;
-    $[43] = sideMenuTemporaryDrawerSx;
-    $[44] = t22;
-    $[45] = t23;
-  } else {
-    t23 = $[45];
-  }
-  var t24;
-  if ($[46] !== badgeVariant || $[47] !== logo || $[48] !== menu) {
-    t24 = menu && /*#__PURE__*/React.createElement(SideMenu, {
-      logo: logo,
-      badgeVariant: badgeVariant,
-      list: menu
-    });
-    $[46] = badgeVariant;
-    $[47] = logo;
-    $[48] = menu;
-    $[49] = t24;
-  } else {
-    t24 = $[49];
-  }
-  var t25;
-  if ($[50] !== sideMenuPermanentDrawerSx || $[51] !== t24) {
-    t25 = /*#__PURE__*/React.createElement(StyledSideMenuPermanentDrawer, {
+  if ($[48] !== sideMenuPermanentDrawerSx || $[49] !== t22) {
+    t23 = /*#__PURE__*/React.createElement(StyledSideMenuPermanentDrawer, {
       variant: "permanent",
       open: true,
       sx: sideMenuPermanentDrawerSx
-    }, t24);
-    $[50] = sideMenuPermanentDrawerSx;
-    $[51] = t24;
-    $[52] = t25;
+    }, t22);
+    $[48] = sideMenuPermanentDrawerSx;
+    $[49] = t22;
+    $[50] = t23;
   } else {
-    t25 = $[52];
+    t23 = $[50];
   }
-  var t26;
-  if ($[53] !== sideMenuContainerBoxSx || $[54] !== t23 || $[55] !== t25) {
-    t26 = /*#__PURE__*/React.createElement(material.Box, {
+  var t24;
+  if ($[51] !== sideMenuContainerBoxSx || $[52] !== t21 || $[53] !== t23) {
+    t24 = /*#__PURE__*/React.createElement(material.Box, {
       component: "nav",
       "aria-label": "mailbox folders",
       sx: sideMenuContainerBoxSx
-    }, t23, t25);
-    $[53] = sideMenuContainerBoxSx;
-    $[54] = t23;
-    $[55] = t25;
-    $[56] = t26;
+    }, t21, t23);
+    $[51] = sideMenuContainerBoxSx;
+    $[52] = t21;
+    $[53] = t23;
+    $[54] = t24;
   } else {
-    t26 = $[56];
+    t24 = $[54];
+  }
+  var t25;
+  if ($[55] === Symbol["for"]("react.memo_cache_sentinel")) {
+    t25 = /*#__PURE__*/React.createElement(material.Toolbar, null);
+    $[55] = t25;
+  } else {
+    t25 = $[55];
+  }
+  var t26;
+  if ($[56] !== children) {
+    t26 = /*#__PURE__*/React.createElement(StyledMainContentDiv, null, children);
+    $[56] = children;
+    $[57] = t26;
+  } else {
+    t26 = $[57];
   }
   var t27;
-  if ($[57] === Symbol["for"]("react.memo_cache_sentinel")) {
-    t27 = /*#__PURE__*/React.createElement(material.Toolbar, null);
-    $[57] = t27;
-  } else {
-    t27 = $[57];
-  }
-  var t28;
-  if ($[58] !== children) {
-    t28 = /*#__PURE__*/React.createElement(StyledMainContentDiv, null, children);
-    $[58] = children;
-    $[59] = t28;
-  } else {
-    t28 = $[59];
-  }
-  var t29;
-  if ($[60] !== mainBoxSx || $[61] !== t28) {
-    t29 = /*#__PURE__*/React.createElement(material.Box, {
+  if ($[58] !== mainBoxSx || $[59] !== t26) {
+    t27 = /*#__PURE__*/React.createElement(material.Box, {
       component: "main",
       sx: mainBoxSx
-    }, t27, t28);
-    $[60] = mainBoxSx;
-    $[61] = t28;
-    $[62] = t29;
+    }, t25, t26);
+    $[58] = mainBoxSx;
+    $[59] = t26;
+    $[60] = t27;
   } else {
-    t29 = $[62];
+    t27 = $[60];
   }
-  var t30;
-  if ($[63] !== t20 || $[64] !== t26 || $[65] !== t29) {
-    t30 = /*#__PURE__*/React.createElement(StyledContainerBox, null, t20, t26, t29);
-    $[63] = t20;
-    $[64] = t26;
-    $[65] = t29;
-    $[66] = t30;
+  var t28;
+  if ($[61] !== t18 || $[62] !== t24 || $[63] !== t27) {
+    t28 = /*#__PURE__*/React.createElement(StyledContainerBox, null, t18, t24, t27);
+    $[61] = t18;
+    $[62] = t24;
+    $[63] = t27;
+    $[64] = t28;
   } else {
-    t30 = $[66];
+    t28 = $[64];
   }
-  return t30;
+  return t28;
 };
 
 /********************************************************************************************************************
